@@ -6,3 +6,9 @@ dist
 .netlify
 .edge_profile
 *.bak
+legacy-portfolio-archive/
+scripts/linkedin-slides/
+/blood/
+/odoo/
+/pbi/
+/stackly/
