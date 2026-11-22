@@ -45,9 +45,10 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
 
   const floating = [
     { text: 'MCA Graduate', sub: 'Bharathiar University', pos: 'left-[2%] top-[26%]', depth: 1, color: '#38bdf8' },
-    { text: 'Glamistry Makeover', sub: 'Live on Netlify Edge', pos: 'right-[2%] top-[16%]', depth: -1, color: '#f59e0b' },
+    { text: 'GK Services 3D', sub: 'Live 3D WebGL Platform', pos: 'right-[2%] top-[14%]', depth: -1, color: '#ff4d4d' },
+    { text: 'Glamistry Makeover', sub: 'Live on Netlify Edge', pos: 'right-[3%] top-[30%]', depth: 0.9, color: '#f59e0b' },
     { text: 'GAIT President', sub: 'Qutrix Leadership', pos: 'left-[4%] bottom-[28%]', depth: 0.8, color: '#a855f7' },
-    { text: 'WordPress · Python · Odoo', sub: 'Core Architecture', pos: 'right-[4%] bottom-[22%]', depth: 0.6, color: '#22c55e' },
+    { text: 'WordPress · React 19 · Three.js', sub: 'Core Architecture', pos: 'right-[4%] bottom-[22%]', depth: 0.6, color: '#22c55e' },
   ];
 
   return (

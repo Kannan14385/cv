@@ -214,6 +214,10 @@ export function ResumeSheet() {
               GitHub ↗
             </a>
             <span>·</span>
+            <a href="https://gk-services-car-center.netlify.app" target="_blank" rel="noreferrer" className="text-rose-400 font-semibold hover:text-rose-300">
+              GK Services 3D Live ↗
+            </a>
+            <span>·</span>
             <a href="https://glamistrymakeover.netlify.app" target="_blank" rel="noreferrer" className="text-amber-400 hover:text-amber-300">
               Glamistry Live ↗
             </a>
@@ -369,7 +373,9 @@ export function AtsSheet() {
           {projects.map((p) => (
             <div key={p.id}>
               <div className="flex flex-wrap justify-between text-xs font-bold text-slate-900">
-                <span>{p.title} {p.live && <span className="text-blue-600 text-[10px]">(Live: glamistrymakeover.netlify.app)</span>}</span>
+                <span>
+                  {p.title} {p.live && <span className="text-blue-600 text-[10px]">(Live: {p.live.replace(/^https?:\/\//, '')})</span>}
+                </span>
                 <span className="text-slate-500">{p.year}</span>
               </div>
               <p className="text-xs text-slate-700">{p.logline}</p>
