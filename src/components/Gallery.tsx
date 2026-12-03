@@ -156,6 +156,7 @@ export default function Gallery() {
                 aspectRatio={1.55}
                 curve={0.5}
                 speed={11}
+                depthFade={0.42}
                 fadeColor="#060709"
                 captions
                 pauseOnHover
@@ -198,41 +199,51 @@ export default function Gallery() {
             )}
           </div>
         ) : (
-          <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             <AnimatePresence>
               {filtered.map((item, index) => (
                 <motion.article
                   layout
                   key={item.id}
-                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                  initial={{ opacity: 0, scale: 0.94, y: 18 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.4, delay: index * 0.04, ease: EASE }}
-                  className="group relative aspect-[16/11] overflow-hidden rounded-xl border border-white/10 bg-ink-2 shadow-lg transition duration-500 hover:border-crimson-2/60 hover:shadow-[0_12px_36px_rgba(0,0,0,0.8)]"
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.35, delay: Math.min(index, 8) * 0.03, ease: EASE }}
+                  className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-ink-2 shadow-lg transition duration-300 hover:border-crimson-2/60 hover:shadow-[0_14px_36px_rgba(0,0,0,0.85)]"
                 >
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-cine)] group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 transition duration-300 group-hover:opacity-95" />
-
-                  {item.badge && (
-                    <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-bone backdrop-blur">
-                      {item.badge}
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(index)}
+                    aria-label={`Expand ${item.title}`}
+                    className="relative aspect-[16/10] w-full overflow-hidden bg-black text-left focus:outline-none"
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover opacity-100 brightness-100 transition-transform duration-500 ease-[var(--ease-cine)] group-hover:scale-105"
+                    />
+                    {item.badge && (
+                      <span className="absolute left-2.5 top-2.5 rounded-full border border-white/25 bg-black/80 px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-bone shadow-md backdrop-blur-sm">
+                        {item.badge}
+                      </span>
+                    )}
+                    <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full border border-white/20 bg-black/75 px-2 py-0.5 text-[10px] font-semibold text-bone opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
+                      ⤢ Zoom
                     </span>
-                  )}
+                  </button>
 
-                  <div className="absolute inset-x-0 bottom-0 p-3.5">
-                    <h4 className="font-display text-lg tracking-wide text-bone sm:text-xl">{item.title}</h4>
-                    <p className="line-clamp-1 text-xs text-mist">{item.subtitle}</p>
+                  <div className="flex flex-1 flex-col justify-between border-t border-white/10 bg-ink-2 p-3.5">
+                    <div>
+                      <h4 className="font-display text-lg leading-tight tracking-wide text-bone sm:text-xl">{item.title}</h4>
+                      <p className="mt-0.5 line-clamp-1 text-xs text-mist">{item.subtitle}</p>
+                    </div>
 
-                    <div className="mt-2.5 flex items-center justify-between">
+                    <div className="mt-3 flex items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => openLightbox(index)}
-                        className="inline-flex items-center gap-1.5 rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-bone backdrop-blur transition hover:bg-white hover:text-ink"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-bone transition hover:bg-bone hover:text-ink"
                       >
                         <span>🔍 Expand Still</span>
                       </button>
@@ -241,7 +252,7 @@ export default function Gallery() {
                           href={item.link}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs text-crimson-2 hover:underline inline-flex items-center gap-1"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-crimson-2 hover:underline"
                           onClick={(e) => e.stopPropagation()}
                         >
                           Live ↗
