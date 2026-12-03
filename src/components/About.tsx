@@ -50,7 +50,7 @@ export default function About() {
 
         <div>
           <motion.p
-            className="font-serif text-[clamp(1.5rem,3vw,2.4rem)] italic leading-[1.2] text-bone"
+            className="font-display text-[clamp(1.35rem,2.4vw,2rem)] font-medium leading-[1.35] tracking-tight text-bone"
             initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true }}

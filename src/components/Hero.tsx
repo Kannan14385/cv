@@ -153,13 +153,13 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
         {/* Title sized to prevent overlapping on mobile/tablet */}
         <motion.h1
           variants={item}
-          className="font-display leading-[0.9] tracking-[0.01em] text-bone"
-          style={{ fontSize: 'clamp(2.5rem, 8vw, 7.5rem)' }}
+          className="font-display font-bold leading-[0.95] tracking-tight text-bone"
+          style={{ fontSize: 'clamp(2.4rem, 5.5vw, 5.2rem)' }}
         >
           <span className="shimmer-text block">{profile.firstName}</span>
         </motion.h1>
 
-        <motion.p variants={item} className="mt-1.5 font-sans text-xs sm:text-sm font-bold tracking-[0.55em] text-crimson-2">
+        <motion.p variants={item} className="mt-2 font-mono text-xs sm:text-sm font-semibold tracking-[0.42em] text-crimson-2">
           {profile.seriesTag}
         </motion.p>
 

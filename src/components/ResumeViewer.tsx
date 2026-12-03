@@ -59,7 +59,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         {/* 2 Dedicated Sections: e-PDF & Normal One */}
         <div className="lg:sticky lg:top-24 lg:self-start space-y-5">
           <div>
-            <p className="font-serif text-3xl italic leading-tight text-bone">Choose Your Format.</p>
+            <p className="font-display text-2xl font-bold tracking-tight leading-tight text-bone">Choose Your Format.</p>
             <p className="mt-2 text-xs leading-relaxed text-mist">
               Tailored for both interactive digital review and physical paper printing with universal ATS compatibility.
             </p>

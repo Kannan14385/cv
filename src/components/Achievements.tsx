@@ -47,8 +47,8 @@ export default function Achievements() {
                   <Laurel side="r" />
                 </div>
 
-                <h3 className="relative mt-4 font-display text-[1.9rem] leading-[0.92] tracking-wide text-bone">{a.title}</h3>
-                <p className="relative mt-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{a.org}</p>
+                <h3 className="relative mt-4 font-display text-2xl font-bold leading-tight tracking-tight text-bone">{a.title}</h3>
+                <p className="relative mt-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#d9b46a]">{a.org}</p>
                 <p className="relative mt-3 text-[13px] leading-relaxed text-bone/70">{a.detail}</p>
 
                 {a.link && (

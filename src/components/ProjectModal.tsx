@@ -74,7 +74,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               <motion.h2
                 id={`title-${project.id}-modal`}
                 layoutId={`title-${project.id}`}
-                className="font-display text-[clamp(2.8rem,8vw,6rem)] leading-[0.86] tracking-wide text-bone"
+                className="font-display font-bold text-[clamp(2rem,5vw,3.8rem)] leading-[0.98] tracking-tight text-bone"
                 transition={{ duration: 0.7, ease: EASE }}
               >
                 {project.title}

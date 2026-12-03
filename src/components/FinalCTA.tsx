@@ -70,8 +70,8 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         The Next Episode
       </motion.p>
       <motion.h2
-        className="relative font-display leading-[0.88] text-bone"
-        style={{ fontSize: 'clamp(2.8rem, 11vw, 10.5rem)', letterSpacing: spacing, filter: blur, opacity }}
+        className="relative font-display font-bold leading-[0.95] text-bone"
+        style={{ fontSize: 'clamp(2.2rem, 6.5vw, 5.8rem)', letterSpacing: spacing, filter: blur, opacity }}
       >
         TO BE CONTINUED…
       </motion.h2>

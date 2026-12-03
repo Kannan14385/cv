@@ -21,7 +21,7 @@ function Intro() {
       <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">
         <span className="h-px w-8 bg-crimson-2" /> {projects.length} Originals · Live Deployments
       </p>
-      <RevealText as="h2" text="ORIGINALS" className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
+      <RevealText as="h2" text="ORIGINALS" className="font-display font-bold text-[clamp(2.6rem,5.5vw,4.75rem)] leading-[0.95] tracking-tight text-bone" />
       <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">
         Flagship productions — from luxury bridal platforms and multi-deployment real-estate portals to enterprise Odoo ERPs and BI reporting. Open any title for the full story.
       </p>

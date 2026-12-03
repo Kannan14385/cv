@@ -23,8 +23,8 @@ export default function TopPicks() {
             >
               <span
                 aria-hidden
-                className="text-outline -mr-6 select-none font-display leading-[0.78] transition duration-500 group-hover:[-webkit-text-stroke-color:rgba(255,61,90,0.85)] sm:-mr-8"
-                style={{ fontSize: i === 9 ? 'clamp(9rem, 22vw, 15rem)' : 'clamp(11rem, 26vw, 19rem)', letterSpacing: i === 9 ? '-0.06em' : 0 }}
+                className="text-outline -mr-4 select-none font-display font-bold leading-[0.85] transition duration-500 group-hover:[-webkit-text-stroke-color:rgba(255,61,90,0.85)] sm:-mr-6"
+                style={{ fontSize: i === 9 ? 'clamp(7.5rem, 17vw, 12rem)' : 'clamp(8.5rem, 19vw, 14rem)', letterSpacing: i === 9 ? '-0.08em' : '-0.04em' }}
               >
                 {i + 1}
               </span>
@@ -33,9 +33,9 @@ export default function TopPicks() {
                   <PosterBackdrop palette={pick.palette} />
                 </div>
                 <div className="absolute inset-0 flex flex-col justify-between p-3.5">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-bone/70">{pick.label}</span>
+                  <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-bone/75">{pick.label}</span>
                   <div>
-                    <p className="font-display text-[1.75rem] leading-[0.92] tracking-wide text-bone">{pick.title}</p>
+                    <p className="font-display text-xl font-bold leading-[1.08] tracking-tight text-bone">{pick.title}</p>
                     <p className="mt-1.5 text-[11px] leading-snug text-mist">{pick.detail}</p>
                   </div>
                 </div>

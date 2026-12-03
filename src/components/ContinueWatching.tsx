@@ -53,8 +53,8 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
                     </PosterBackdrop>
                   </motion.div>
                   <div className="absolute inset-0 flex flex-col justify-end p-4">
-                    <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">Episode {String(i + 1).padStart(2, '0')}</span>
-                    <span className="font-display text-2xl leading-none tracking-wide text-bone transition-transform duration-500 group-hover:-translate-y-1 sm:text-3xl">
+                    <span className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-crimson-2">Episode {String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-display text-xl font-bold leading-tight tracking-tight text-bone transition-transform duration-500 group-hover:-translate-y-1 sm:text-2xl">
                       {meta.card}
                     </span>
                     <span className="mt-1 text-xs text-mist opacity-100 transition duration-500 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">

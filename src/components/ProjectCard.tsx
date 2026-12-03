@@ -55,8 +55,8 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
             <p className="mb-1.5 truncate text-[11px] font-semibold uppercase tracking-[0.22em] text-mist">{project.genre}</p>
             <motion.h3
               layoutId={`title-${project.id}`}
-              className={`font-display tracking-wide text-bone ${
-                isLongTitle ? 'text-[clamp(1.75rem,3.1vw,2.9rem)] leading-[0.94]' : 'text-[clamp(2.25rem,4.6vw,4.2rem)] leading-[0.88]'
+              className={`font-display font-bold tracking-tight text-bone ${
+                isLongTitle ? 'text-[clamp(1.5rem,2.4vw,2.2rem)] leading-[1.06]' : 'text-[clamp(1.85rem,3.4vw,3rem)] leading-[1.02]'
               }`}
             >
               {project.title}

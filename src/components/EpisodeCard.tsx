@@ -20,11 +20,11 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
                 <span className="absolute -bottom-6 right-2 font-display text-[7.5rem] leading-none text-white/[0.09]">{ep}</span>
               </PosterBackdrop>
             </div>
-            <div className="absolute left-4 top-4 flex items-center gap-2">
-              <span className="rounded bg-black/50 px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-bone backdrop-blur">{season}</span>
-              <span className="text-[10px] font-bold tracking-[0.2em] text-bone/80">EPISODE {ep.replace('E', '')}</span>
+            <div className="absolute left-4 top-4 flex items-center gap-2 font-mono">
+              <span className="rounded bg-black/50 px-2 py-0.5 text-[10px] font-semibold tracking-[0.16em] text-bone backdrop-blur">{season}</span>
+              <span className="text-[10px] font-semibold tracking-[0.16em] text-bone/80">EPISODE {ep.replace('E', '')}</span>
             </div>
-            <h4 className="absolute bottom-4 left-4 right-4 font-display text-3xl leading-none tracking-wide text-bone [transform:translateZ(30px)] sm:text-4xl">{episode.title}</h4>
+            <h4 className="absolute bottom-4 left-4 right-4 font-display text-2xl font-bold leading-tight tracking-tight text-bone [transform:translateZ(30px)] sm:text-3xl">{episode.title}</h4>
           </div>
           <div className="flex flex-1 flex-col p-4">
             <div className="mb-2 flex items-center justify-between text-[11px] text-smoke">
