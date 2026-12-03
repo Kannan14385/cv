@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { galleryItems, type GalleryCategory } from '../data/portfolio';
+import { galleryItems, type GalleryCategory, type GalleryItem } from '../data/portfolio';
+import { useMedia } from '../hooks/useMedia';
+import CircularCarousel from './CircularCarousel';
 import { EASE, SectionHeading } from './fx';
 
 const CATEGORIES: { id: GalleryCategory; label: string }[] = [
@@ -14,14 +16,54 @@ const CATEGORIES: { id: GalleryCategory; label: string }[] = [
   { id: 'leadership', label: 'GAIT & Leadership' },
 ];
 
+/** Curated highlights across all projects so the 3D cylinder maintains crisp card sizing in "All Stills". */
+const FEATURED_RING_IDS = new Set([
+  'gk-1',
+  'gk-3',
+  'glam-1',
+  'glam-2',
+  'stack-1',
+  'stack-3',
+  'odoo-1',
+  'pbi-1',
+  'blood-1',
+  'gait-lead',
+]);
+
 export default function Gallery() {
   const [activeTab, setActiveTab] = useState<GalleryCategory>('all');
+  const [viewMode, setViewMode] = useState<'ring' | 'grid'>('ring');
+  const [ringIndex, setRingIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const isSmall = useMedia('(max-width: 639px)');
 
-  const filtered = activeTab === 'all' ? galleryItems : galleryItems.filter((item) => item.category === activeTab);
+  const filtered = useMemo(
+    () => (activeTab === 'all' ? galleryItems : galleryItems.filter((item) => item.category === activeTab)),
+    [activeTab],
+  );
+
+  const ringItems = useMemo(() => {
+    if (activeTab === 'all') {
+      const picks = filtered.filter((item) => FEATURED_RING_IDS.has(item.id));
+      return picks.length >= 3 ? picks : filtered.slice(0, 10);
+    }
+    return filtered;
+  }, [activeTab, filtered]);
+
+  const canShowRing = viewMode === 'ring' && ringItems.length >= 3;
+  const activeRingItem: GalleryItem | undefined = ringItems[ringIndex] ?? ringItems[0];
 
   const openLightbox = (index: number) => setLightboxIndex(index);
+  const openLightboxForItem = (item: GalleryItem) => {
+    const idx = filtered.findIndex((entry) => entry.id === item.id);
+    setLightboxIndex(idx >= 0 ? idx : 0);
+  };
   const closeLightbox = () => setLightboxIndex(null);
+
+  const handleTabChange = (cat: GalleryCategory) => {
+    setActiveTab(cat);
+    setRingIndex(0);
+  };
 
   const prev = () => {
     if (lightboxIndex === null) return;
@@ -38,7 +80,33 @@ export default function Gallery() {
       <SectionHeading
         kicker="Production Stills"
         title="Project Gallery"
-        aside={<p className="max-w-xs text-sm text-mist">Behind-the-scenes interface captures, live deployments, and leadership moments.</p>}
+        aside={
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <p className="max-w-xs text-sm text-mist sm:text-right">
+              Behind-the-scenes interface captures, live deployments, and leadership moments.
+            </p>
+            <div className="inline-flex rounded-full border border-white/10 bg-ink-2 p-1" role="group" aria-label="Gallery layout">
+              <button
+                type="button"
+                onClick={() => setViewMode('ring')}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition ${
+                  viewMode === 'ring' ? 'bg-crimson text-white shadow-[0_0_18px_rgba(229,19,43,0.45)]' : 'text-mist hover:text-bone'
+                }`}
+              >
+                3D Ring
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition ${
+                  viewMode === 'grid' ? 'bg-bone text-ink' : 'text-mist hover:text-bone'
+                }`}
+              >
+                Grid View ({filtered.length})
+              </button>
+            </div>
+          </div>
+        }
       />
 
       {/* category tabs */}
@@ -52,7 +120,7 @@ export default function Gallery() {
               role="tab"
               aria-selected={isActive}
               type="button"
-              onClick={() => setActiveTab(cat.id)}
+              onClick={() => handleTabChange(cat.id)}
               className={`relative shrink-0 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition ${
                 isActive ? 'text-white' : 'text-mist hover:text-bone'
               }`}
@@ -75,63 +143,117 @@ export default function Gallery() {
         })}
       </div>
 
-      {/* gallery grid */}
+      {/* 3D Ring Carousel or Grid */}
       <div className="gutter">
-        <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          <AnimatePresence>
-            {filtered.map((item, index) => (
-              <motion.article
-                layout
-                key={item.id}
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4, delay: index * 0.04, ease: EASE }}
-                className="group relative aspect-[16/11] overflow-hidden rounded-xl border border-white/10 bg-ink-2 shadow-lg transition duration-500 hover:border-crimson-2/60 hover:shadow-[0_12px_36px_rgba(0,0,0,0.8)]"
-              >
-                <img
-                  src={item.src}
-                  alt={item.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-cine)] group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 transition duration-300 group-hover:opacity-95" />
+        {canShowRing ? (
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(60%_50%_at_50%_45%,rgba(229,19,43,0.1),rgba(6,7,9,0.96))] pb-5">
+            <div className="relative h-[430px] w-full sm:h-[520px]">
+              <CircularCarousel
+                items={ringItems}
+                preset="cylinder"
+                intro="rise"
+                cardWidth={isSmall ? 230 : 300}
+                aspectRatio={1.55}
+                curve={0.5}
+                speed={11}
+                fadeColor="#060709"
+                captions
+                pauseOnHover
+                parallax={0.35}
+                onChange={setRingIndex}
+                onItemClick={(item) => openLightboxForItem(item)}
+              />
+            </div>
 
-                {item.badge && (
-                  <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-bone backdrop-blur">
-                    {item.badge}
-                  </span>
+            {activeRingItem && (
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-3 px-4">
+                <button
+                  type="button"
+                  onClick={() => openLightboxForItem(activeRingItem)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-bone backdrop-blur transition hover:bg-bone hover:text-ink"
+                >
+                  <span>🔍 Expand Still</span>
+                </button>
+                {activeRingItem.link && (
+                  <a
+                    href={activeRingItem.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor="link"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-crimson px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:bg-crimson-2"
+                  >
+                    Open Live ↗
+                  </a>
                 )}
+                {activeTab === 'all' && filtered.length > ringItems.length && (
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('grid')}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-mist transition hover:border-white/30 hover:text-bone"
+                  >
+                    See all {filtered.length} stills in Grid →
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        ) : (
+          <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <AnimatePresence>
+              {filtered.map((item, index) => (
+                <motion.article
+                  layout
+                  key={item.id}
+                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.4, delay: index * 0.04, ease: EASE }}
+                  className="group relative aspect-[16/11] overflow-hidden rounded-xl border border-white/10 bg-ink-2 shadow-lg transition duration-500 hover:border-crimson-2/60 hover:shadow-[0_12px_36px_rgba(0,0,0,0.8)]"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-cine)] group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 transition duration-300 group-hover:opacity-95" />
 
-                <div className="absolute inset-x-0 bottom-0 p-3.5">
-                  <h4 className="font-display text-lg tracking-wide text-bone sm:text-xl">{item.title}</h4>
-                  <p className="line-clamp-1 text-xs text-mist">{item.subtitle}</p>
+                  {item.badge && (
+                    <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-bone backdrop-blur">
+                      {item.badge}
+                    </span>
+                  )}
 
-                  <div className="mt-2.5 flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => openLightbox(index)}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-bone backdrop-blur transition hover:bg-white hover:text-ink"
-                    >
-                      <span>🔍 Expand Still</span>
-                    </button>
-                    {item.link && (
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-xs text-crimson-2 hover:underline inline-flex items-center gap-1"
-                        onClick={(e) => e.stopPropagation()}
+                  <div className="absolute inset-x-0 bottom-0 p-3.5">
+                    <h4 className="font-display text-lg tracking-wide text-bone sm:text-xl">{item.title}</h4>
+                    <p className="line-clamp-1 text-xs text-mist">{item.subtitle}</p>
+
+                    <div className="mt-2.5 flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={() => openLightbox(index)}
+                        className="inline-flex items-center gap-1.5 rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-bone backdrop-blur transition hover:bg-white hover:text-ink"
                       >
-                        Live ↗
-                      </a>
-                    )}
+                        <span>🔍 Expand Still</span>
+                      </button>
+                      {item.link && (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs text-crimson-2 hover:underline inline-flex items-center gap-1"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          Live ↗
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
       </div>
 
       {/* Lightbox Overlay */}
