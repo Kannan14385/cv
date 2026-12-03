@@ -4,6 +4,10 @@ import { EASE, Tilt } from './fx';
 import { ProjectArt } from './Poster';
 
 export default function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+  const isLongTitle = project.title.length > 26;
+  const visibleStack = project.stack.slice(0, 4);
+  const extraStackCount = project.stack.length - visibleStack.length;
+
   return (
     <motion.article
       className="w-[84vw] shrink-0 snap-start sm:w-[62vw] lg:w-[46vw] xl:w-[42vw]"
@@ -25,35 +29,55 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
             }
           }}
           aria-label={`Open ${project.title}`}
-          className="focus-ring relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] group-hover:ring-white/25 sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
+          className="focus-ring relative flex min-h-[470px] aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl p-5 ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] group-hover:ring-white/25 sm:aspect-[16/12] sm:p-7 lg:aspect-auto lg:h-[68vh] lg:min-h-[520px]"
         >
           <motion.div layoutId={`art-${project.id}`} className="absolute inset-0 overflow-hidden rounded-2xl">
             <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[var(--ease-cine)] group-hover:scale-[1.07]">
               <ProjectArt project={project} />
             </div>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20"
+            />
           </motion.div>
 
-          <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">
-            <span className="font-display text-xl leading-none text-crimson-2">{profile.firstName[0]}</span>
-            <span className="text-[10px] font-bold tracking-[0.34em] text-bone/80">ORIGINAL</span>
+          <div className="relative z-10 flex shrink-0 items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="font-display text-xl leading-none text-crimson-2">{profile.firstName[0]}</span>
+              <span className="text-[10px] font-bold tracking-[0.34em] text-bone/85">ORIGINAL</span>
+            </div>
+            <span className="rounded border border-white/30 bg-black/30 px-1.5 py-px text-[10px] font-bold text-bone backdrop-blur-sm">
+              {project.year}
+            </span>
           </div>
-          <span className="absolute right-5 top-5 rounded border border-white/30 px-1.5 py-px text-[10px] font-bold text-bone sm:right-7 sm:top-7">{project.year}</span>
 
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 [transform:translateZ(40px)]">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">{project.genre}</p>
-            <motion.h3 layoutId={`title-${project.id}`} className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.88] tracking-wide text-bone">
+          <div className="relative z-10 mt-auto pt-4 [transform:translateZ(40px)]">
+            <p className="mb-1.5 truncate text-[11px] font-semibold uppercase tracking-[0.22em] text-mist">{project.genre}</p>
+            <motion.h3
+              layoutId={`title-${project.id}`}
+              className={`font-display tracking-wide text-bone ${
+                isLongTitle ? 'text-[clamp(1.75rem,3.1vw,2.9rem)] leading-[0.94]' : 'text-[clamp(2.25rem,4.6vw,4.2rem)] leading-[0.88]'
+              }`}
+            >
               {project.title}
             </motion.h3>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-bone/75 sm:text-[15px]">{project.logline}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.stack.map((t) => (
-                <span key={t} className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-bone/90 backdrop-blur">
+            <p className="mt-2.5 max-w-md text-sm leading-relaxed text-bone/80 line-clamp-3 sm:text-[15px]">{project.logline}</p>
+            <div className="mt-3.5 flex flex-wrap gap-1.5">
+              {visibleStack.map((t) => (
+                <span key={t} className="rounded-full border border-white/10 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-bone/90 backdrop-blur">
                   {t}
                 </span>
               ))}
+              {extraStackCount > 0 && (
+                <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-bone backdrop-blur">
+                  +{extraStackCount}
+                </span>
+              )}
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <span className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition group-hover:bg-white">▶ View Project</span>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <span className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition group-hover:bg-white">
+                ▶ View Project
+              </span>
               {project.live && (
                 <a
                   href={project.live}
