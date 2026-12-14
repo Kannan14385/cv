@@ -31,7 +31,7 @@ export default function About() {
                 src={profile.aboutPortrait || '/assets/about-gokul.webp'}
                 alt={profile.displayName}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-cine)] hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-cine)] hover:scale-105"
               />
 
               <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black via-black/70 to-transparent" />
