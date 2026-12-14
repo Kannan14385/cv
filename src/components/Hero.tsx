@@ -44,11 +44,10 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   ];
 
   const floating = [
-    { text: 'MCA Graduate', sub: 'Bharathiar University', pos: 'left-[2%] top-[26%]', depth: 1, color: '#38bdf8' },
-    { text: 'GK Services 3D', sub: 'Live 3D WebGL Platform', pos: 'right-[2%] top-[14%]', depth: -1, color: '#ff4d4d' },
-    { text: 'Glamistry Makeover', sub: 'Live on Netlify Edge', pos: 'right-[3%] top-[30%]', depth: 0.9, color: '#f59e0b' },
-    { text: 'GAIT President', sub: 'Qutrix Leadership', pos: 'left-[4%] bottom-[28%]', depth: 0.8, color: '#a855f7' },
-    { text: 'WordPress · React 19 · Three.js', sub: 'Core Architecture', pos: 'right-[4%] bottom-[22%]', depth: 0.6, color: '#22c55e' },
+    { text: 'MCA Graduate', sub: 'Bharathiar University', pos: 'left-[2%] top-[20%]', depth: 1, color: '#38bdf8' },
+    { text: 'GK Services 3D', sub: 'Live 3D WebGL Studio', pos: 'right-[2%] top-[16%]', depth: -1, color: '#ff4d4d' },
+    { text: 'GAIT President', sub: 'Qutrix Leadership', pos: 'left-[3%] bottom-[24%]', depth: 0.8, color: '#a855f7' },
+    { text: 'Glamistry & WordPress', sub: 'Live Edge Platforms', pos: 'right-[3%] bottom-[20%]', depth: 0.7, color: '#f59e0b' },
   ];
 
   return (
@@ -92,34 +91,34 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           animate={{ clipPath: 'inset(-30% -30% -10% -30%)', opacity: 1 }}
           transition={{ duration: 1.5, ease: EASE, delay: 0.1 }}
         >
-          {/* futuristic holographic HUD rings behind portrait */}
-          <div aria-hidden className="pointer-events-none absolute bottom-[10%] left-1/2 h-[82%] w-[82%] -translate-x-1/2">
+          {/* futuristic holographic HUD rings framing portrait */}
+          <div aria-hidden className="pointer-events-none absolute bottom-[6%] left-1/2 h-[88%] w-[88%] -translate-x-1/2">
             {/* outer cyber ring */}
-            <div className="absolute inset-0 rounded-full border border-crimson/30 shadow-[0_0_90px_rgba(229,19,43,0.35)] animate-[spin_40s_linear_infinite]" />
+            <div className="absolute inset-0 rounded-full border border-crimson/35 shadow-[0_0_90px_rgba(229,19,43,0.28)] animate-[spin_40s_linear_infinite]" />
             {/* middle dashed targeting ring */}
-            <div className="absolute inset-6 rounded-full border border-dashed border-cyan-400/25 animate-[spin_30s_linear_infinite_reverse]" />
+            <div className="absolute inset-5 rounded-full border border-dashed border-cyan-400/25 animate-[spin_30s_linear_infinite_reverse]" />
             {/* inner glow disc */}
-            <div className="absolute inset-14 rounded-full bg-[radial-gradient(circle,rgba(229,19,43,0.18)_0%,transparent_75%)]" />
+            <div className="absolute inset-12 rounded-full bg-[radial-gradient(circle,rgba(229,19,43,0.16)_0%,transparent_72%)]" />
 
             {/* Futuristic corner telemetry brackets */}
-            <div className="absolute top-2 left-2 h-6 w-6 border-l-2 border-t-2 border-cyan-400/60" />
-            <div className="absolute top-2 right-2 h-6 w-6 border-r-2 border-t-2 border-crimson/70" />
-            <div className="absolute bottom-2 left-2 h-6 w-6 border-l-2 border-b-2 border-crimson/70" />
-            <div className="absolute bottom-2 right-2 h-6 w-6 border-r-2 border-b-2 border-cyan-400/60" />
+            <div className="absolute top-2 left-2 h-6 w-6 border-l-2 border-t-2 border-cyan-400/50" />
+            <div className="absolute top-2 right-2 h-6 w-6 border-r-2 border-t-2 border-crimson/60" />
+            <div className="absolute bottom-2 left-2 h-6 w-6 border-l-2 border-b-2 border-crimson/60" />
+            <div className="absolute bottom-2 right-2 h-6 w-6 border-r-2 border-b-2 border-cyan-400/50" />
 
             {/* Futuristic telemetry digital label */}
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 rounded bg-black/60 px-3 py-0.5 text-[9px] font-mono tracking-[0.25em] text-cyan-300/80 backdrop-blur border border-cyan-500/20">
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 rounded bg-black/65 px-3 py-0.5 text-[9px] font-mono tracking-[0.25em] text-cyan-300/85 backdrop-blur border border-cyan-500/20">
               SYS.ID // GK-2026 // FULL-STACK
             </div>
           </div>
 
-          {/* portrait image - preserving natural facial structure with subtle atmospheric lighting */}
+          {/* portrait image - studio dark blend preserving natural facial structure */}
           <img
             src={profile.portrait.src}
             srcSet={profile.portrait.srcSet}
             sizes="(max-width: 1024px) 100vw, 54vw"
             alt={profile.portrait.alt}
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] [mask-image:linear-gradient(to_bottom,black_65%,transparent_98%)]"
+            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_24px_55px_rgba(0,0,0,0.9)] [mask-image:radial-gradient(ellipse_78%_86%_at_50%_46%,black_52%,transparent_96%)]"
           />
 
           {/* dual-tone cyber rim light overlay on the image edges */}
