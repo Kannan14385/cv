@@ -26,21 +26,31 @@ export default function About() {
               <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,#6b0d1e,#15060b_60%,#07070a)]" />
               <div className="absolute inset-0 opacity-40 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_28px)]" />
 
-              {/* Using Gokul's actual specified About photo */}
+              {/* Using Gokul's actual specified About photo with dark vignette & portrait framing */}
               <img
                 src={profile.aboutPortrait || '/assets/about-gokul.webp'}
                 alt={profile.displayName}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-cine)] hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_72%] brightness-[0.9] contrast-[1.06] saturate-[0.88] transition-transform duration-700 ease-[var(--ease-cine)] hover:scale-105"
               />
 
-              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black via-black/70 to-transparent" />
+              {/* Dark studio edge vignette + subtle crimson rim accent */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,transparent_38%,rgba(6,7,9,0.58)_80%,rgba(6,7,9,0.92)_100%)]"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_80%_20%,rgba(229,9,20,0.14),transparent_70%)] mix-blend-screen"
+              />
+
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/75 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">STARRING</p>
-                  <p className="font-display text-3xl leading-none text-bone">{profile.displayName}</p>
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.26em] text-crimson-2">STARRING</p>
+                  <p className="font-display text-2xl font-bold leading-none tracking-tight text-bone sm:text-3xl">{profile.displayName}</p>
                 </div>
-                <span className="rounded border border-white/30 bg-black/50 px-2 py-0.5 text-[10px] font-bold text-bone backdrop-blur">
+                <span className="rounded border border-white/25 bg-black/60 px-2 py-0.5 font-mono text-[10px] font-semibold text-bone backdrop-blur">
                   S01–S05
                 </span>
               </div>
